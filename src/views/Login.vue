@@ -1,8 +1,5 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center p-4">
-    <!-- Background monocromático elegante para igreja -->
-    <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-slate-800 to-gray-700"></div>
-    
+  <div class="fundo-login tela-login flex items-center justify-center p-4 relative">
     <!-- Camada adicional para profundidade -->
     <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-slate-900/30"></div>
     
@@ -137,7 +134,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAutenticacaoStore } from '@/stores/autenticacao'
 
@@ -179,4 +176,16 @@ async function loginGoogle() {
     alert('Erro no login com Google: ' + (resultado.erro || 'Erro desconhecido'))
   }
 }
+
+// Aplicar fundo no body quando o componente for montado
+onMounted(() => {
+  document.documentElement.classList.add('fundo-login')
+  document.body.classList.add('fundo-login')
+})
+
+// Remover fundo do body quando o componente for desmontado
+onUnmounted(() => {
+  document.documentElement.classList.remove('fundo-login')
+  document.body.classList.remove('fundo-login')
+})
 </script> 

@@ -15,6 +15,14 @@
     font-family: 'Inter', system-ui, sans-serif;
     background-color: #f9fafb;
     min-height: 100vh;
+    min-height: 100dvh;
+  }
+  
+  /* Correção para viewport mobile */
+  @supports (-webkit-touch-callout: none) {
+    body {
+      min-height: -webkit-fill-available;
+    }
   }
 }
 
@@ -37,6 +45,65 @@
   
   .texto-gradiente {
     @apply bg-gradient-to-r from-primaria-600 to-secundaria-600 bg-clip-text text-transparent;
+  }
+  
+  .tela-login {
+    min-height: 100vh;
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
+  }
+  
+  /* Fundo para tela de login - aplicado globalmente */
+  .fundo-login {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 50%, #4b5563 100%);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  
+  /* Garantir que o fundo cubra toda a tela */
+  .fundo-login::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: linear-gradient(135deg, #1f2937 0%, #374151 50%, #4b5563 100%);
+    z-index: -1;
+  }
+  
+  /* Suporte para iOS */
+  @supports (-webkit-touch-callout: none) {
+    .fundo-login {
+      min-height: -webkit-fill-available;
+    }
+    .fundo-login::before {
+      height: -webkit-fill-available;
+    }
+  }
+  
+  /* Garantir que html e body também tenham o fundo */
+  html.fundo-login,
+  body.fundo-login {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 50%, #4b5563 100%);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  
+  @supports (-webkit-touch-callout: none) {
+    html.fundo-login,
+    body.fundo-login {
+      min-height: -webkit-fill-available;
+    }
   }
 }
 
