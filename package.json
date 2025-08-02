@@ -1,0 +1,29 @@
+{
+  "name": "lirio-project-front",
+  "version": "1.0.0",
+  "description": "Sistema moderno para igreja - Frontend Vue.js 3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:info": "echo \"🏛️ Lírio Project executando em http://localhost:3001\" && vite",
+    "build": "vite build",
+    "preview": "vite preview --port 3001",
+    "serve": "vite preview --port 3001"
+  },
+  "dependencies": {
+    "vue": "^3.4.15",
+    "vue-router": "^4.2.5",
+    "pinia": "^2.1.7",
+    "axios": "^1.6.5",
+    "@heroicons/vue": "^2.0.18",
+    "@headlessui/vue": "^1.7.16"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.3",
+    "vite": "^5.0.12",
+    "tailwindcss": "^3.4.1",
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.33"
+  }
+} 

@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #f9fafb;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .botao-primario {
+    @apply bg-primaria-600 hover:bg-primaria-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primaria-500 focus:ring-offset-2;
+  }
+  
+  .botao-secundario {
+    @apply bg-white hover:bg-gray-50 text-gray-700 font-medium py-3 px-6 rounded-lg border border-gray-300 transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primaria-500 focus:ring-offset-2;
+  }
+  
+  .campo-entrada {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primaria-500 focus:border-primaria-500 transition-colors duration-200;
+  }
+  
+  .card-glassmorphism {
+    @apply backdrop-blur-lg bg-white/10 border border-white/20 rounded-2xl shadow-xl;
+  }
+  
+  .texto-gradiente {
+    @apply bg-gradient-to-r from-primaria-600 to-secundaria-600 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 0.2s ease;
+  }
+
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+  }
+} 
